@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container">
+    <div class="jumbotron">
+        <br>
+        <div class="d-flex justify-content-between align-items-center">
+            <h1>All Foods Deatials</h1>
+            {% if request.user.userdetails.user_type == 'VENDOR' %}
+                <a href="{% url 'addnewfood' %}" class="btn btn-primary">Add food <i class="bi bi-plus-circle"></i></a>
+            {% endif %}
+        </div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'allfoods' %}">All</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'allfoods' %}?category=MEAL">Meal</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'allfoods' %}?category=PIZZA">Pizza</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'allfoods' %}?category=BURGER">Burger</a></li>            
+            <li class="breadcrumb-item"><a href="{% url 'allfoods' %}?category=BREVERAGES">Breverages</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'allfoods' %}?category=DESSARTS">Dessarts</a></li>
+            {% if category %}        
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ category|title }}
+            </li>
+                 
+            {% endif %}
+            </ol>
+        </nav>
+        <br>
+        <div class="row">
+            {% for food in allfood %}
+            <div class="col-md-4 mb-4">  
+                <div class="card card-body h-100">
+                    {% if food.food_img %}
+                        <img src="{{ food.food_img.url }}" alt="no img" style="width: 100%; height: 350px; object-fit: cover; border-radius: 5px;">
+                    {% else %}  
+                        <img src="{% static 'imges/defaultimg.jpg' %}" alt="no img" style="width: 100%; height: 350px; object-fit: cover; border-radius: 5px;"> 
+                    {% endif %}
+                    <br>
+                    <h5 style="text-align: center;">{{ food.name }}</h5>
+                    <h6>Price: {{ food.price }}</h6>
+                    <h6>Ratings: {{ food.rating }}</h6>
+                    <h6>Description: {{ food.description }}</h6>
+                    <div class="mt-auto justify-content-between">
+                        <a href="{% url 'add_to_cart' food.id %}" class="btn btn-success">Add to Cart</a>
+                        <a href="{% url 'customize_food' food.id %}" class="btn btn-info">Customize</a>
+                    </div>
+                </div>
+            </div>  
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

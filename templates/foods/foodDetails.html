@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+    <div class="container">
+        <div class="jumbotron">
+            <h1 style="text-align: center;">Top Rated Food Items</h1>
+            <div class="card card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <br>
+                        {% if fooditem.food_img %}
+                            <img src="{{ fooditem.food_img.url }}" width="300px">
+                        {% else %}
+                            <img src="{% static 'imges/defaultimg.jpg' %}" alt="no img" width="300px"> 
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">  
+                        <h2>{{ fooditem.name }}</h2>
+                        <p><strong>Price:</strong> ₹{{ fooditem.price }}</p>
+                        <p><strong>Rating:</strong> {{ fooditem.rating }}/5</p>
+                        <p><strong>Description:</strong> {{ fooditem.description }}</p>
+                        <br>
+                        <a href="{% url 'add_to_cart' fooditem.id %}" class="btn btn-success">Add to Cart</a>
+                        <a href="{% url 'customize_food' fooditem.id %}" class="btn btn-info">Customize</a>
+                    </div>
+                </div>
+                <br>
+            </div>
+        </div>
+    </div>
+{% endblock%}
+

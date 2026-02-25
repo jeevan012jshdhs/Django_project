@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="container">
+        <div class="jumbotron">
+            <div class="card card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <legend><strong>Login</strong></legend>
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="username" class="form-label">User name:</label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="text" name="username" id="" placeholder="Enter username" class="form-control" style="width: 300px;">
+                        </div>
+                    </div>
+                    <br>
+                    <div class="row g-3 align-items-center">
+                        <div class="col-auto">
+                            <label for="password" class="form-label">Password:</label>
+                        </div>
+                        <div class="col-auto">
+                            <input type="password" name="password" id="" placeholder="Enter password" class="form-control" style="width: 300px;">
+                        </div>
+                    </div>
+                    <br>
+                    <input type="submit" class="btn btn-success" value="Login">
+                    <input type="button" class="btn btn-secondary" value="Cancel">
+                    <br>
+                    <h5>Forgot password?<a href="">click Here</a></h5>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

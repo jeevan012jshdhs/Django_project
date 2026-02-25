@@ -1,0 +1,149 @@
+<!-- <h1>Add New Food Here</h1> -->
+<!-- name-->
+ <!-- price -->
+  <!-- rating -->
+   <!-- category(dropdown) -->
+    <!-- description -->
+     <!-- food img -->
+      <!-- add button -->
+    
+steps 
+<!-- 1) html need to create
+2)create a new django form (forms.py(foods app))
+3)create a new view for addnewfoodhtml 
+4) class AddFoodForm(forms.ModelForm):
+    class Meta:
+        model 
+        fields
+5)def addfood(request):
+form = AddFoodForm() -->
+
+
+20/1/2026
+---------
+add food if user is vender 
+add food --> not display is user is normal user
+
+1)learnapp
+  models.py
+  User_type = [ (......),
+                (.......)
+            ]
+
+2) class userDetails(models.Model)
+    user = models.OneToOneFIeld(User...)
+
+    User_type = models.CharField(.....,choice=User_type,default="user")
+
+3)goto admin panel
+add the User_type
+
+user1 (already present)
+user2 -change the user type to vendor
+
+
+21/1/2026
+---------
+1) Inside the food application 
+# models.py
+
+class SizeChart(models.Model):
+    size_type = models.CharField()
+    size_in_cm = models.CharField(in diameter)
+    price = 
+
+class Basetype(models.Model):
+    basename=models.CharField()
+    base_img = models.imgagefield()
+
+class Toppings(models.Model):
+    name = 
+    quantity = 
+    price =
+    topping_img = models.imgagefield()
+
+class sauces(models.Model):
+    sname = models.CharField()
+    simg = models.imgagefield()
+    price = models.CharField()
+
+class customize_options(models.Model):
+    food_type = models.CharField(max_length=100,choice)
+    size = models.ForeignkeyFields(SizeChart)
+    
+    var = models.ForeignkeyFields(par1,par2,par3)
+    -->par1 - model name which need to connect 
+       par2 - related_name ="SizeChart
+       par3 - on_delete = models.CASCADE 
+
+2)craete a subfolder inside media/toppings and media/baseimg
+
+
+23/01/2026
+---------
+def addtocart(request,id=0) in views
+
+models-- class cart(models.Model):
+    name = 
+    price = 
+    rating = 
+    food img = 
+
+store the collected food details in the cart 
+
+
+
+27/1/26
+---------
+foods/urls.py 
+path("cart/delete/<id:id>",views.deletecart,name="")
+
+def delete_item(request,id=0):
+    var = modelName.objects.get(id=id)
+    (cartmodel)
+    var.delete()
+    return redirect("cart")
+
+
+
+...
+import uuid
+
+foods/models.py
+class Order_Details(model.Model):
+    order_id = models.CharField(default=uuid.uuid64, unique = True, editable = False, max_length=100)
+
+    userName = 
+    fooddetails = 
+    qty = 
+    total_price = 
+    order_at = models.DateTimeField(auto_now_add=True)
+
+
+
+
+29/01/2026
+-----------
+orderdetails.html
+-----------------
+you made an order
+order_id
+order_date time
+Food items   
+    item1           rs  
+    item2           rs
+    item3           rs
+    item4           rs
+            total_price
+
+    button - make to payment
+                    |
+            payment successfull
+
+
+30/01/2026
+----------
+email
+-------
+* get the logged in user email store it in local variable
+* call the send_email() helper fucntion in utils.py

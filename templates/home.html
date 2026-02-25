@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+  <div class="container">
+    <div class="jumbotron">
+      <div class="card card-body">
+        <h1 style="text-align: center;">People who loves the food are always the best people</h1>
+        <h2 style="text-align: center;">Food is always a good idea</h2>
+      </div>
+    </div>
+  </div>
+  <br>
+  <br>
+  <div class="card card-body">
+    <h2>Top Rated Foods</h2>
+    <br>
+    <div class="row">
+      {% for food in top_foods %}
+        {% if food.rating >= 4 %}
+          <div class="col-md-3 mb-4">
+            <div class="card card-body">
+            {% if food.food_img %}
+              <img src="{{ food.food_img.url }}" alt="no image" style="width: 100%; height: 350px; object-fit: cover; border-radius: 5px;">
+            {% else %}
+              <img src="{% static 'imges/defaultimg.jpg' %}" alt="no img" style="width: 100%; height: 350px; object-fit: cover; border-radius: 5px;"> 
+            {% endif %}
+          </div>
+          <div style="text-align: center;">
+            <a href="{% url 'food_details' food.id %}" style="text-align: center;"><strong style="font-size: 1.2rem;">{{ food.name }}</strong></a>
+            <br>
+            <a href="#">Price ₹{{ food.price }}</a>
+            <br>
+            <a class="#">Rating- {{ food.rating }}/5</a>
+          </div>
+            <br>
+        </div>
+        {% endif %}
+      {% endfor %}                      
+    </div>
+  </div>
+  
+  <!-- {{ redirect_to_login_immediately }} -->
+
+{% endblock %}

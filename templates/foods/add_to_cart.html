@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container">
+    <div class="jumbotron">
+        <h1>Items in Cart <i class="bi bi-cart-check"></i></h1>
+        <hr>
+        
+        <div class="row">
+            {% for item in cart_items %}
+            <div class="col-12 mb-3">
+                <div class="card">
+                    <div class="card-body d-flex align-items-center"> 
+                        <div style="flex-shrink: 0; margin-right: 20px;">
+                            {% if item.food_img %}
+                                <img src="{{ item.food_img.url }}" alt="{{ item.name }}" 
+                                     style="width: 150px; height: 150px; object-fit: cover; border-radius: 5px;">
+                            {% else %}
+                                <img src="{% static 'imges/defaultimg.jpg' %}" alt="default" 
+                                     style="width: 150px; height: 150px; object-fit: cover; border-radius: 5px;">
+                            {% endif %}
+                        </div>
+                        
+                        <div style="flex-grow: 1;">
+                            <h5 class="mb-1">{{ item.name }}</h5>
+                            <p class="mb-1"><strong>Price:</strong> {{ item.price }}</p>
+                            <p class="mb-0 text-muted">Rating: {{ item.rating }}</p>
+                            <p class="mb-1">Quantity:{{ item.quantity }}</p>
+                        </div>
+
+                        <div class="ml-auto">
+                            <a href="{% url 'edit_item' item.id %}" class="btn btn-warning btn-sm mr-2">
+                                Edit <i class="bi bi-pencil"></i>
+                            </a>
+                            
+                            <a href="{% url 'delete_item' item.id %}" class="btn btn-danger btn-sm">
+                                Delete <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">Your cart is empty.</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% if cart_items %}
+        <hr>
+        <div class="row">
+            <div class="text-right">
+                <h3 class="mb-3">
+                    <strong>Total Amount: ₹{{ total_price }}</strong>
+                </h3>
+            </div>
+        </div>
+        {% endif %}
+        <br>
+        <div class="text-right">
+            <a href="{% url 'allfoods' %}" class="btn btn-primary">Continue Shopping</a>
+
+            <a href="{% url 'checkout' %}" class="btn btn-success ml-2"> Make an Order <i class="bi bi-wallet2"></i></a>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
